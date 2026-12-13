@@ -52,3 +52,16 @@ Template variables: `name`, `email`, `message`.
 - `src/app/sections/`: nav, hero, about, experience, projects, skills, contact, footer (each with scoped styles)
 - `src/app/shared/`: theme, analytics, scroll-reveal directive, inline SVG icons
 - `src/environments/`: `environment.ts` (production) and `environment.development.ts` (ng serve)
+
+## Security
+
+- **Content-Security-Policy:** `npm run build` runs `scripts/generate-csp.mjs`, which writes
+  `dist/vijeth-portfolio/browser/_headers` for Netlify. Only the site's own scripts (inline ones pinned by
+  SHA-256 hash), Google Analytics and EmailJS are allowed; anything injected is blocked. If you add a new
+  third-party service, add its domain in that script.
+- **Other headers** (`netlify.toml`): HSTS, no framing (clickjacking), no MIME sniffing, strict referrer,
+  cross-origin opener isolation, browser features (camera, mic, location, payment) disabled.
+- **Contact form:** input length limits, control-character stripping, hidden honeypot field, a 3-second
+  minimum fill time, and one message per visitor per minute (EmailJS `limitRate`).
+- **No secrets in this repo.** The EmailJS and GA IDs are public by design. Never commit `.env` files or
+  server keys (e.g. a reCAPTCHA *secret*).

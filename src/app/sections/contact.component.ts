@@ -6,7 +6,14 @@ import { PROFILE } from '../data/portfolio.data';
 import { environment } from '../../environments/environment';
 import { AnalyticsService } from '../shared/analytics.service';
 
-type SendState = 'idle' | 'sending' | 'sent' | 'error';
+type SendState = 'idle' | 'sending' | 'sent' | 'error' | 'limited';
+
+/** One message per visitor per minute (enforced by the EmailJS SDK in the browser). */
+const THROTTLE_MS = 60_000;
+/** Real people take longer than this to fill in the form; bots usually don't. */
+const MIN_FILL_MS = 3_000;
+/** Strips invisible control characters (keeps normal newlines and tabs) and trims. */
+const clean = (v: string) => v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
 
 @Component({
   selector: 'app-contact',
@@ -74,6 +81,11 @@ type SendState = 'idle' | 'sending' | 'sent' | 'error';
               <!-- Honeypot: hidden from people, bots tend to fill it in -->
               <input class="hp" type="text" formControlName="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
+              @if (state() === 'limited') {
+                <p class="err banner" role="alert">
+                  You just sent a message. Please wait a minute before sending another.
+                </p>
+              }
               @if (state() === 'error') {
                 <p class="err banner" role="alert">
                   Couldn’t send your message. Please try again, or email me at {{ profile.email }}.
@@ -165,6 +177,7 @@ export class ContactComponent {
   private readonly analytics = inject(AnalyticsService);
   protected readonly copied = signal(false);
   protected readonly state = signal<SendState>('idle');
+  private readonly shownAt = Date.now();
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     name: ['', [Validators.required, Validators.maxLength(100)]],
@@ -183,12 +196,13 @@ export class ContactComponent {
       this.form.markAllAsTouched();
       return;
     }
-    const { name, email, message, company } = this.form.getRawValue();
-    if (company) {
-      // Honeypot filled: quietly pretend it worked.
+    const raw = this.form.getRawValue();
+    if (raw.company || Date.now() - this.shownAt < MIN_FILL_MS) {
+      // Honeypot filled or submitted inhumanly fast: almost certainly a bot. Pretend it worked.
       this.state.set('sent');
       return;
     }
+    const [name, email, message] = [clean(raw.name), clean(raw.email), clean(raw.message)];
 
     const { serviceId, templateId, publicKey } = environment.emailjs;
     this.state.set('sending');
@@ -196,13 +210,20 @@ export class ContactComponent {
       // Template variables match the old portfolio's EmailJS template: name, email, message.
       // Loaded on demand so EmailJS isn't part of the first page load.
       const { default: emailjs } = await import('@emailjs/browser');
-      await emailjs.send(serviceId, templateId, { name, email, message }, { publicKey });
+      await emailjs.send(serviceId, templateId, { name, email, message }, {
+        publicKey,
+        limitRate: { id: 'portfolio-contact', throttle: THROTTLE_MS },
+      });
       this.form.reset();
       this.state.set('sent');
       this.analytics.event('generate_lead', { method: 'contact_form' });
     } catch (err) {
       // EmailJS rejects with { status, text }; text explains why (e.g. Gmail grant expired, quota, domain block).
       const { status, text } = (err ?? {}) as { status?: number; text?: string };
+      if (status === 429) {
+        this.state.set('limited');
+        return;
+      }
       console.error(`EmailJS send failed (${status ?? 'network'}): ${text ?? err}`);
       this.state.set('error');
     }
