@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>Vijeth Portfolio</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- If the site moves to a custom domain, update every https://vijeth-portfolio.netlify.app below,
+       plus public/robots.txt, public/sitemap.xml and siteUrl in src/environments. -->
+  <meta name="description" content="Vijeth Venkatesha is a full-stack software engineer with 6+ years building SaaS with .NET 10, Angular, SQL Server, MongoDB and AWS.">
+  <meta name="author" content="Vijeth Venkatesha">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://vijeth-portfolio.netlify.app/">
+  <meta name="theme-color" content="#09090b">
+  <meta name="color-scheme" content="dark light">
+
+  <!-- Link previews: LinkedIn, Slack, iMessage, Facebook, X -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Vijeth Portfolio">
+  <meta property="og:title" content="Vijeth Portfolio">
+  <meta property="og:description" content="Full-stack software engineer: .NET 10, Angular, SQL Server and AWS. I modernize legacy platforms into fast, secure, cloud-ready SaaS.">
+  <meta property="og:url" content="https://vijeth-portfolio.netlify.app/">
+  <meta property="og:image" content="https://vijeth-portfolio.netlify.app/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vijeth Venkatesha, Full-Stack Software Engineer">
+  <meta property="og:locale" content="en_US">
+  <meta property="profile:first_name" content="Vijeth">
+  <meta property="profile:last_name" content="Venkatesha">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vijeth Portfolio">
+  <meta name="twitter:description" content="Full-stack software engineer: .NET 10, Angular, SQL Server and AWS.">
+  <meta name="twitter:image" content="https://vijeth-portfolio.netlify.app/assets/og-image.png">
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- Tells Google this page is about a person (eligible for richer search results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://vijeth-portfolio.netlify.app/",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Vijeth Venkatesha",
+      "jobTitle": "Full-Stack Software Engineer",
+      "worksFor": { "@type": "Organization", "name": "Genius Tech Solutions" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Elkhart", "addressRegion": "IN", "addressCountry": "US" },
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "University of Alabama at Birmingham" },
+        { "@type": "CollegeOrUniversity", "name": "Dr. Ambedkar Institute of Technology" }
+      ],
+      "knowsAbout": [".NET", "C#", "ASP.NET Core", "Angular", "SQL Server", "MongoDB", "AWS", "Docker", "Microservices"],
+      "image": "https://vijeth-portfolio.netlify.app/assets/profile-600.jpg",
+      "url": "https://vijeth-portfolio.netlify.app/",
+      "sameAs": ["https://www.linkedin.com/in/vijeth-v/", "https://github.com/Vijeth-V"]
+    }
+  }
+  </script>
+
+  <script>
+    // Runs before first paint: apply the saved/system theme and mark JS as available (enables scroll reveals).
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        d.dataset.theme = t;
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#f6f5f1' : '#09090b');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Netlify: build the prerendered site and publish the static output.
+[build]
+  command = "npm run build"
+  publish = "dist/vijeth-portfolio/browser"
+
+[build.environment]
+  NODE_VERSION = "26.15.0"
+
+# Hashed JS/CSS/font files never change, so browsers can keep them for a year.
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

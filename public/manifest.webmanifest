@@ -1,0 +1,13 @@
+{
+  "name": "Vijeth Portfolio",
+  "short_name": "Vijeth",
+  "description": "Vijeth Venkatesha, Full-Stack Software Engineer",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    { "src": "favicon.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
