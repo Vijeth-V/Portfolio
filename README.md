@@ -25,7 +25,8 @@ headers. Connect the repo in Netlify and it deploys on every push. `public/404.h
 ## Editing content
 
 - All copy: `src/app/data/portfolio.data.ts`
-- Resume link: `PROFILE.resume` in the same file (later: point it at the Google Drive file)
+- Resume link: `PROFILE.resume` in the same file. It points at the Google Drive PDF; to update the resume,
+  open the file in Drive → File information → Manage versions → Upload new version (keeps the same link)
 - Photo: `public/assets/profile-600|1000.(jpg|webp)`; share card: `public/assets/og-image.png` (1200×630)
 
 ## Site address

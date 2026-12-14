@@ -34,7 +34,9 @@ export const PROFILE = {
   email: 'vijeth1410@gmail.com',
   linkedIn: 'https://www.linkedin.com/in/vijeth-v/',
   github: 'https://github.com/Vijeth-V',
-  resume: 'assets/Vijeth-Venkatesha-Resume.docx',
+  // Google Drive file shared as "Anyone with the link". The uc?export=download form starts the
+  // download straight away; to update the resume, use Drive's "Manage versions" so this ID stays the same.
+  resume: 'https://drive.google.com/uc?export=download&id=14O_VelPZWMyF2Mc-WG3XqB2JvD91fvrN',
   headline: 'I modernize legacy platforms into fast, secure, cloud-ready SaaS.',
   intro:
     'Full-stack engineer with 6+ years designing, building and shipping SaaS applications with C# .NET 10, Angular, SQL Server, MongoDB, AWS and Docker. I work across the whole SDLC, from REST APIs and microservices to CI/CD and application security, and I care about software that stays fast and secure as it scales.',

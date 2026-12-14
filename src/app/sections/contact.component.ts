@@ -41,7 +41,7 @@ const clean = (v: string) => v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\
             <div class="links">
               <a class="btn" [href]="profile.linkedIn" target="_blank" rel="noopener"><app-icon name="linkedin" [size]="16" /> LinkedIn</a>
               <a class="btn" [href]="profile.github" target="_blank" rel="noopener"><app-icon name="github" [size]="16" /> GitHub</a>
-              <a class="btn" [href]="profile.resume" download><app-icon name="download" [size]="16" /> Resume</a>
+              <a class="btn resume-link" [href]="profile.resume" rel="noopener" (click)="trackResume()"><app-icon name="download" [size]="16" /> Resume</a>
             </div>
           </div>
 
@@ -178,6 +178,10 @@ export class ContactComponent {
   protected readonly copied = signal(false);
   protected readonly state = signal<SendState>('idle');
   private readonly shownAt = Date.now();
+
+  protected trackResume(): void {
+    this.analytics.event('file_download', { file_name: 'resume', link_location: 'contact' });
+  }
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     name: ['', [Validators.required, Validators.maxLength(100)]],

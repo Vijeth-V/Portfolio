@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { AnalyticsService } from '../shared/analytics.service';
 import { IconComponent } from '../shared/icon.component';
 import { MARQUEE, PROFILE } from '../data/portfolio.data';
 
@@ -31,7 +32,7 @@ import { MARQUEE, PROFILE } from '../data/portfolio.data';
             <a class="btn primary" href="#work">
               See my work <app-icon name="arrow-down" [size]="16" />
             </a>
-            <a class="btn" [href]="profile.resume" download>
+            <a class="btn resume-link" [href]="profile.resume" rel="noopener" (click)="trackResume()">
               <app-icon name="download" [size]="16" /> Resume
             </a>
           </div>
@@ -131,4 +132,9 @@ import { MARQUEE, PROFILE } from '../data/portfolio.data';
 export class HeroComponent {
   protected readonly profile = PROFILE;
   protected readonly marquee = MARQUEE;
+  private readonly analytics = inject(AnalyticsService);
+
+  protected trackResume(): void {
+    this.analytics.event('file_download', { file_name: 'resume', link_location: 'hero' });
+  }
 }

@@ -1,7 +1,7 @@
 import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
-import { EXPERIENCE, PROJECTS } from './data/portfolio.data';
+import { EXPERIENCE, PROFILE, PROJECTS } from './data/portfolio.data';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -39,11 +39,14 @@ describe('App', () => {
     expect(featured + others).toBe(PROJECTS.length);
   });
 
-  it('labels the resume buttons in plain English', async () => {
+  it('labels the resume buttons in plain English and links them to Drive', async () => {
     const el = await render();
-    const labels = [...el.querySelectorAll('a[download]')].map((a) => a.textContent?.trim());
-    expect(labels.length).toBeGreaterThan(0);
-    labels.forEach((l) => expect(l).toBe('Resume'));
+    const links = [...el.querySelectorAll<HTMLAnchorElement>('a.resume-link')];
+    expect(links.length).toBeGreaterThan(0);
+    links.forEach((a) => {
+      expect(a.textContent?.trim()).toBe('Resume');
+      expect(a.getAttribute('href')).toBe(PROFILE.resume);
+    });
   });
 
   it('blocks the contact form until required fields are valid', async () => {
