@@ -28,7 +28,7 @@ const clean = (v: string) => v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\
           <div class="intro">
             <span class="eyebrow"><span class="idx">05</span> Contact</span>
             <h2>Have a role or a project in mind? <span class="serif">Let’s talk.</span></h2>
-            <p class="sub">I’m open to full-stack and .NET / Angular engineering roles. I usually reply within a day.</p>
+            <p class="sub">I’m open to software engineering roles across .NET, Angular and the full stack. I usually reply within a day.</p>
 
             <div class="mail-row">
               <a class="mail" [href]="'mailto:' + profile.email">{{ profile.email }}</a>

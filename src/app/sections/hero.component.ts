@@ -23,8 +23,9 @@ import { MARQUEE, PROFILE } from '../data/portfolio.data';
 
         <div class="row fade" style="--d:180ms">
           <p class="lede">
-            {{ profile.role }} with <strong>6+ years</strong> shipping SaaS on
-            <strong>.NET 10</strong>, <strong>Angular</strong>, <strong>SQL Server</strong> and <strong>AWS</strong>.
+            {{ profile.role }} with <strong>6+ years</strong> building secure, scalable SaaS for
+            <strong>utility billing</strong>, <strong>fintech</strong> and <strong>healthcare</strong> on
+            .NET 10, Angular, SQL Server and AWS.
             {{ profile.headline }}
           </p>
 

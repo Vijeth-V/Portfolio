@@ -29,7 +29,7 @@ export interface SkillGroup {
 export const PROFILE = {
   name: 'Vijeth Venkatesha',
   firstName: 'Vijeth',
-  role: 'Full-Stack Software Engineer',
+  role: 'Software Engineer',
   location: 'Elkhart, IN',
   email: 'vijeth1410@gmail.com',
   linkedIn: 'https://www.linkedin.com/in/vijeth-v/',
@@ -37,19 +37,19 @@ export const PROFILE = {
   // Google Drive file shared as "Anyone with the link". The uc?export=download form starts the
   // download straight away; to update the resume, use Drive's "Manage versions" so this ID stays the same.
   resume: 'https://drive.google.com/uc?export=download&id=14O_VelPZWMyF2Mc-WG3XqB2JvD91fvrN',
-  headline: 'I modernize legacy platforms into fast, secure, cloud-ready SaaS.',
+  headline: 'I turn legacy systems into clean, maintainable platforms, and own features from database design to production.',
   intro:
-    'Full-stack engineer with 6+ years designing, building and shipping SaaS applications with C# .NET 10, Angular, SQL Server, MongoDB, AWS and Docker. I work across the whole SDLC, from REST APIs and microservices to CI/CD and application security, and I care about software that stays fast and secure as it scales.',
+    'Software engineer with 6+ years designing, building and modernizing secure, scalable SaaS platforms across utility billing, fintech and healthcare, with C# .NET 10, ASP.NET Core, Angular, SQL Server, MongoDB, AWS and Docker.',
   about: [
-    'Right now I am leading the modernization of a legacy .NET Framework 4.x energy SaaS platform into a SOLID, microservice-style architecture on .NET 10, one module at a time, with no disruption to production users.',
-    'Before that I shipped e-commerce, health-tech and cloud tooling for teams in the US, India and Nigeria. I have built payment integrations, real-time systems with Socket.IO, ETL pipelines and the dashboards on top of them.',
-    'Lately I build with AI-assisted tooling such as Claude Code and Google Antigravity, which lets me spend more time on architecture, code review and the details users notice.',
+    'Right now I am leading the transformation of a legacy .NET Framework 4.x platform into a SOLID-based, microservice-style architecture on .NET 10 and ASP.NET Core, moving business-critical billing, payments and accounting modules one at a time with zero downtime.',
+    'I have worked across the full payment lifecycle, from Chase credit card and ACH processing with automated retries to a recurring autopay system that ended manual monthly billing. Day to day that means JWT authentication, role-based access control, RESTful API design, ETL pipelines and SQL Server tuning.',
+    'Before that I shipped e-commerce for a national bank, a health-tech app with 10,000+ users, serverless AWS tooling and a Vue.js platform serving 350+ clients. Lately I build with AI-assisted tools such as Claude Code and Google Antigravity, which leaves more time for architecture, code review and the details users notice.',
   ],
   stats: [
     { value: '6+', label: 'Years shipping production software' },
+    { value: 'Zero', label: 'Downtime across module migrations' },
     { value: '<250ms', label: 'API response at billing-day peak' },
     { value: '11K', label: 'Meter reads processed every 3 min' },
-    { value: '40%', label: 'Database storage cut' },
   ],
 };
 
@@ -61,24 +61,24 @@ export const EXPERIENCE: Experience[] = [
     period: 'May 2025 — Present',
     current: true,
     summary:
-      'Leading the modernization of the legacy AnCenergy SaaS platform from .NET Framework 4.x to a SOLID, microservice-style architecture on .NET 10.',
+      'Leading the modernization of the legacy .NET Framework 4.x AnCenergy utility-billing SaaS platform into a SOLID-based, microservice-style architecture on .NET 10, with zero downtime.',
     metrics: [
       { value: '300 rpm', label: 'at <250ms' },
       { value: '11K', label: 'reads / 3 min' },
-      { value: '300+', label: 'tables removed' },
+      { value: '40%', label: 'storage reclaimed' },
     ],
     highlights: [
-      'Built domain-aligned ASP.NET Core controllers for Billing, Payments, Accounting & General Ledger, Sales Onboarding and AI Reads Middleware, each with a single business responsibility and clear module boundaries.',
-      'Built an API layer over the existing SQL Server stored-procedure logic using dependency injection, so modules could move to .NET 10 one at a time with no disruption to production users.',
-      'Implemented JWT authentication and role-based authorization across the new .NET 10 APIs, replacing the legacy security model on every service endpoint.',
-      'Engineered the APIs for billing-due-date traffic spikes with async/await, pagination and indexed queries, sustaining 300 requests per minute at under 250ms.',
-      'Integrated the Chase Payment Gateway for card and ACH payments, with automatic retries for transient failures and full transaction tracking in SQL Server 2022.',
-      'Designed the recurring autopay system (payment profiles, setup and enrollment) so accounting staff can charge saved payment methods every month with no manual work.',
-      'Built the ARM controller to ingest meter reads from the NextCentury API, logging raw payloads in MongoDB and running an ETL pipeline into SQL Server: 11,000 reads every 3 minutes.',
-      'Integrated the UPS Shipping API to automate shipment creation and tracking.',
-      'Removed 300+ redundant tables and stored procedures, cutting database storage by 40%, and migrated legacy Crystal Reports to SSRS.',
+      'Building domain-aligned ASP.NET Core controllers for Billing, Payments, Accounting & General Ledger, Sales Onboarding and AI Reads Middleware, layered over existing stored-procedure logic with dependency injection so modules migrate one at a time with zero downtime.',
+      'Integrated the Chase Payment Gateway REST API into the .NET 10 Payments (PAM) controller for credit card and ACH transactions, with a retry mechanism that resubmits payments failed by timeouts or transient gateway errors and full status tracking in SQL Server 2022.',
+      'Engineered the recurring autopay system: new SQL Server tables and stored procedures for payment profiles, autopay setup and enrollment, so accounting staff charge saved payment methods every month with no manual processing.',
+      'Implemented JWT authentication and authorization with token-validation middleware and role-based access control across every new .NET 10 API, replacing the legacy security model.',
+      'Built the AI Reads Middleware controller to ingest meter reads from the NextCentury API, logging raw payloads in MongoDB and running an ETL pipeline into SQL Server: 11,000 reads every 3 minutes.',
+      'Optimized the APIs for billing-due-date spikes with async/await, pagination and indexed query tuning, sustaining 300 requests per minute (about 25 concurrent users) at under 250 ms.',
+      'Retired 300+ obsolete backup and unused tables and stored procedures in 3 phased releases with regression testing after each, reclaiming 40% of storage with no production impact.',
+      'Integrated the UPS Shipping REST API through a dedicated .NET 10 controller to automate shipment creation and keep tracking and delivery status in sync.',
+      'Migrated legacy Crystal Reports to SQL Server Reporting Services (SSRS) while maintaining the production SaaS and desktop applications.',
     ],
-    stack: ['.NET 10', 'ASP.NET Core', 'C#', 'SQL Server 2022', 'MongoDB', 'JWT', 'SSRS', 'REST'],
+    stack: ['.NET 10', 'ASP.NET Core', 'C#', 'SQL Server 2022', 'MongoDB', 'JWT', 'Chase Payments', 'SSRS', 'REST'],
   },
   {
     role: 'Software Developer',
@@ -86,19 +86,19 @@ export const EXPERIENCE: Experience[] = [
     location: 'San Gabriel, CA',
     period: 'May 2024 — Apr 2025',
     summary:
-      'Supported and extended proprietary software used by 350+ clients as part of an international engineering team.',
+      'Delivered features, enhancements and fixes for proprietary software serving 350+ clients, as part of an international engineering team.',
     metrics: [
       { value: '350+', label: 'clients' },
       { value: '30+', label: 'PRs / week' },
-      { value: '25+', label: 'UI issues fixed' },
+      { value: '25+', label: 'UI defects fixed' },
     ],
     highlights: [
-      'Delivered and reviewed 30+ PRs weekly on the internal web app using Node.js, Mongoose, Express.js, Vue.js and Redux.',
-      'Independently built and deployed Docker environments for the front-end and back-end applications.',
-      'Resolved 25+ UI issues across devices and environments, improving user satisfaction.',
-      'Led testing of the Highest Good Network app across resolutions and light/dark modes for usability and consistency.',
+      'Shipped 30+ pull requests weekly with an international team using Node.js, Express.js, Mongoose, Vue.js and Redux.',
+      'Containerized the front-end and back-end applications with Docker, giving the whole team consistent environments, simpler local setup and smoother deployments.',
+      'Diagnosed and resolved 25+ UI defects across browsers, screen sizes and devices, making the Vue.js app more reliable for clients and internal users.',
+      'Led a team QA effort on the Highest Good Network app across screen resolutions and light/dark modes, finding and fixing layout and theming issues.',
     ],
-    stack: ['Node.js', 'Express', 'Vue.js', 'Redux', 'MongoDB', 'Docker'],
+    stack: ['Node.js', 'Express', 'Mongoose', 'Vue.js', 'Redux', 'Docker'],
   },
   {
     role: 'Software Developer',
@@ -106,17 +106,17 @@ export const EXPERIENCE: Experience[] = [
     location: 'Birmingham, AL',
     period: 'Jan 2024 — Apr 2024',
     summary:
-      'Built a serverless, cloud-based system for managing user-submitted emails and file attachments on AWS.',
+      'Built a cloud-hosted, event-driven system on AWS that gave university staff one place to track and organize email and file submissions.',
     metrics: [
       { value: 'AWS', label: 'serverless' },
-      { value: 'EC2', label: 'hosted UI' },
+      { value: 'EC2', label: 'hosted app' },
     ],
     highlights: [
-      'Designed and implemented a cloud-based UI on Amazon EC2 for managing submitted email IDs and file attachments.',
-      'Automated backend processing with AWS Lambda, storing emails in AWS databases and files in S3.',
-      'Integrated AWS SNS to deliver email notifications automatically to the right recipients.',
+      'Designed and deployed a web application on Amazon EC2 for submitting and managing email IDs and file attachments.',
+      'Built an event-driven serverless backend with AWS Lambda that stores email data in AWS databases and attachments in Amazon S3, removing manual data handling.',
+      'Automated email notifications with AWS SNS, and worked with cross-functional teams to fix bugs and ship features across internal university systems.',
     ],
-    stack: ['AWS EC2', 'Lambda', 'S3', 'SNS', 'RDS'],
+    stack: ['AWS EC2', 'Lambda', 'S3', 'SNS'],
   },
   {
     role: 'Senior Software Developer',
@@ -124,18 +124,17 @@ export const EXPERIENCE: Experience[] = [
     location: 'Bangalore, India',
     period: 'Mar 2021 — Apr 2023',
     summary:
-      'Built a nationwide e-commerce platform for a Nigerian bank, plus the vendor dashboard and the Node.js back end behind it.',
+      'Architected and delivered a nationwide e-commerce platform for a Nigerian bank on microservices and containers, onboarding 16,000+ customers at launch.',
     metrics: [
       { value: '16K+', label: 'customers at launch' },
       { value: '1K+', label: 'req / min' },
       { value: '+7%', label: 'page speed' },
     ],
     highlights: [
-      'Created a resilient e-commerce platform with secure ID verification, vendor registration and payment gateway integration, on microservices and containers.',
-      'Designed the Vue.js vendor dashboard, including REST API integration, data handling and payments.',
-      'Built a Node.js back end handling 1,000+ requests per minute, with caching that dramatically improved load times.',
-      'Revamped the company NPM component to ES6 standards with a Vuex store for faster data retrieval.',
-      'Containerized CI/CD with Docker and improved Lighthouse performance and SEO for a 7% page-speed gain.',
+      'Built vendor registration, product and service catalogs and secure ID verification, with payment gateway integration for safe end-to-end transactions.',
+      'Engineered the Node.js back end and REST APIs on MongoDB, handling 1,000+ requests per minute with server-side caching that cut load times under peak traffic.',
+      'Built the Vue.js vendor dashboard with REST API and payment gateway integration, and refactored the company’s NPM API component to ES6 with a centralized Vuex store.',
+      'Containerized the CI/CD pipeline with Docker, and improved page load speed by 7% through Lighthouse audits, pagination, asset cleanup and web caching.',
     ],
     stack: ['Vue.js', 'Vuex', 'Node.js', 'MongoDB', 'Docker', 'Microservices'],
   },
@@ -145,17 +144,16 @@ export const EXPERIENCE: Experience[] = [
     location: 'Bangalore, India',
     period: 'Feb 2020 — Feb 2021',
     summary:
-      'Built a web and Android app for early cancer-stage detection in partnership with an NGO.',
+      'Built a cross-platform web and Android app for cancer stage detection, rolled out with an NGO.',
     metrics: [
       { value: '10K+', label: 'active users' },
       { value: '15%', label: 'better early detection' },
-      { value: '20%', label: 'faster dev with Cypress' },
+      { value: '20%', label: 'faster dev cycles' },
     ],
     highlights: [
-      'Built the app with Vue.js, Apache Cordova, REST APIs and MongoDB, reaching 10,000+ active users within six months.',
-      'Worked with an NGO to extend the app’s reach, improving early cancer detection rates by 15%.',
-      'Deployed with Docker on DigitalOcean and streamlined CI/CD with Git.',
-      'Introduced Cypress automation testing, speeding up development by 20%.',
+      'Developed the app with Vue.js, Apache Cordova, REST APIs and MongoDB, scaling to 10,000+ active users within six months of launch.',
+      'Partnered with an NGO on the rollout and defined the app’s UI/UX standards, helping improve early cancer detection rates by 15%.',
+      'Set up a Docker-based CI/CD pipeline with Git to deploy on DigitalOcean, and built a Cypress end-to-end suite that automated regression testing and sped up development cycles by 20%.',
     ],
     stack: ['Vue.js', 'Cordova', 'MongoDB', 'Docker', 'Cypress'],
   },
@@ -164,20 +162,30 @@ export const EXPERIENCE: Experience[] = [
 export const PROJECTS: Project[] = [
   {
     name: 'ConnecTalk',
-    period: '2024 — 2025',
-    tagline: 'Real-time chat, built for scale',
+    period: 'Oct 2024 — Apr 2025',
+    tagline: 'Real-time chat application',
     description:
-      'A real-time chat app with registration, authentication, instant messaging over Socket.IO, active-user tracking, unread notifications and an emoji keyboard. WebSocket connections and database queries are tuned for scale.',
+      'Real-time chat with user authentication, Socket.IO messaging, active-user tracking and unread-message notifications. WebSocket connections and database queries are tuned for performance; deployed on Vercel and Render.',
     stack: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO'],
     featured: true,
     metric: 'Live',
   },
   {
+    name: 'Knock Knock',
+    period: 'May — Aug 2024',
+    tagline: 'Location-aware food ordering',
+    description:
+      'An Android food-ordering app in Kotlin that uses location services to show nearby restaurants, with search filters for 5 and 10-mile ranges. With no open-source restaurant API available, I built a custom Firebase data store behind it.',
+    stack: ['Kotlin', 'Android', 'Firebase'],
+    featured: true,
+    metric: 'Android',
+  },
+  {
     name: 'Ourmarket',
     tagline: 'E-commerce for a national bank',
     description:
-      'An e-commerce platform for a Nigerian bank with a customer app, a vendor dashboard and an admin console. Secure transactions and responsive across every device.',
-    stack: ['Vue.js', 'Node.js', 'MongoDB', 'Docker', 'Kubernetes', 'JWT'],
+      'A nationwide e-commerce platform for a Nigerian bank: customer app, Vue.js vendor dashboard and admin console, with secure ID verification and payment gateway integration on microservices and containers.',
+    stack: ['Vue.js', 'Node.js', 'MongoDB', 'Docker', 'Microservices'],
     featured: true,
     metric: '16K+ users',
   },
@@ -185,20 +193,10 @@ export const PROJECTS: Project[] = [
     name: 'SPOC',
     tagline: 'Early cancer-stage detection',
     description:
-      'A web and Android app that analyzes users’ responses to assess potential cancer stages, built with an NGO to improve early detection.',
+      'A cross-platform web and Android app that assesses potential cancer stages from users’ responses, rolled out with an NGO and credited with a 15% improvement in early detection.',
     stack: ['Vue.js', 'Cordova', 'Node.js', 'MongoDB'],
     featured: true,
     metric: '10K+ users',
-  },
-  {
-    name: 'Knock Knock',
-    period: '2024',
-    tagline: 'Location-aware food ordering',
-    description:
-      'An Android food-ordering app in Kotlin that shows nearby restaurants with 5 and 10-mile filters, backed by a custom Firebase data store.',
-    stack: ['Kotlin', 'Android', 'Firebase'],
-    featured: true,
-    metric: 'Android',
   },
   {
     name: 'AWS Email Management',
@@ -206,7 +204,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Serverless email & file pipeline',
     description:
       'An EC2-hosted UI with Lambda-triggered processing, S3 file storage and SNS email delivery.',
-    stack: ['EC2', 'Lambda', 'S3', 'SNS', 'RDS'],
+    stack: ['EC2', 'Lambda', 'S3', 'SNS'],
   },
   {
     name: 'Guardtour',
@@ -251,17 +249,17 @@ export const PROJECTS: Project[] = [
 export const SKILLS: SkillGroup[] = [
   { title: 'Back end', items: ['C#', '.NET 10', '.NET Framework 4', 'ASP.NET Core Web API', 'Node.js', 'SSRS', 'Swagger'] },
   { title: 'Front end', items: ['Angular', 'React', 'Vue.js', 'Vuetify', 'Tailwind CSS', 'TypeScript', 'HTML5', 'CSS3', 'Kotlin'] },
-  { title: 'Cloud & DevOps', items: ['AWS', 'Docker', 'Microservices', 'CI/CD', 'Firebase', 'GitHub', 'Apache Cordova'] },
-  { title: 'Data', items: ['SQL Server 2025', 'SQL Server 2022', 'MongoDB', 'PostgreSQL'] },
-  { title: 'Security', items: ['JWT', 'OAuth', 'Role-based access'] },
+  { title: 'Cloud & DevOps', items: ['AWS', 'Docker', 'Containers', 'Microservices', 'CI/CD', 'Firebase', 'GitHub', 'Apache Cordova'] },
+  { title: 'Data', items: ['SQL Server 2025', 'SQL Server 2022', 'MongoDB', 'PostgreSQL', 'ETL pipelines'] },
+  { title: 'Security & payments', items: ['JWT', 'OAuth', 'Role-based access control', 'Chase card & ACH', 'Recurring autopay'] },
   { title: 'AI-assisted dev', items: ['Claude Code', 'Google Antigravity'] },
-  { title: 'Practice', items: ['Design Patterns', 'SOLID', 'Code Reviews', 'Testing', 'Agile'] },
+  { title: 'Practice', items: ['SOLID', 'Design Patterns', 'MVC', 'Coding Standards', 'Code Reviews', 'Source Control', 'Testing'] },
   { title: 'Tools', items: ['Visual Studio', 'VS Code', 'Android Studio', 'Xcode'] },
 ];
 
 export const MARQUEE = [
-  '.NET 10', 'Angular', 'C#', 'SQL Server', 'MongoDB', 'AWS', 'Docker', 'React', 'Vue.js',
-  'Node.js', 'Microservices', 'JWT', 'Socket.IO', 'PostgreSQL', 'Kotlin', 'CI/CD',
+  '.NET 10', 'ASP.NET Core', 'Angular', 'C#', 'SQL Server', 'Payments', 'MongoDB', 'AWS', 'Docker',
+  'React', 'Vue.js', 'Node.js', 'Microservices', 'JWT', 'ETL', 'PostgreSQL', 'CI/CD',
 ];
 
 export const EDUCATION = [

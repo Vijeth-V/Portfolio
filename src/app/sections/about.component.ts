@@ -41,9 +41,9 @@ import { EDUCATION, PROFILE } from '../data/portfolio.data';
 
           <div class="card focus" reveal [revealDelay]="120">
             <span class="eyebrow">Currently</span>
-            <p class="now">Modernizing a <span class="serif">.NET 4 → .NET 10</span> SaaS platform into microservices.</p>
+            <p class="now">Modernizing a <span class="serif">.NET 4 → .NET 10</span> billing platform into microservices, with zero downtime.</p>
             <div class="chips">
-              @for (c of ['Billing', 'Payments', 'GL', 'Onboarding', 'AI Reads']; track c) {
+              @for (c of ['Billing', 'Payments', 'Accounting & GL', 'Sales Onboarding', 'AI Reads']; track c) {
                 <span class="chip">{{ c }}</span>
               }
             </div>

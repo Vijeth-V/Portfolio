@@ -14,7 +14,7 @@ import { SKILLS } from '../data/portfolio.data';
             <span class="eyebrow"><span class="idx">04</span> Toolkit</span>
             <h2>The <span class="serif">stack</span> I reach for.</h2>
           </div>
-          <p>Strongest across the Microsoft and JavaScript ecosystems, deployed on AWS and Docker, secured with JWT and OAuth.</p>
+          <p>Strongest across the .NET and JavaScript ecosystems, deployed on AWS and Docker, secured with JWT, OAuth and role-based access.</p>
         </div>
 
         <div class="grid">

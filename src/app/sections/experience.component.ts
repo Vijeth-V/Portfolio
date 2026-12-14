@@ -15,7 +15,7 @@ import { EXPERIENCE } from '../data/portfolio.data';
             <span class="eyebrow"><span class="idx">02</span> Experience</span>
             <h2>Six years of <span class="serif">shipping.</span></h2>
           </div>
-          <p>From health-tech in Bangalore to energy SaaS in Indiana: production systems, measurable outcomes.</p>
+          <p>From health-tech and fintech in Bangalore to utility-billing SaaS in Indiana: production systems, measurable outcomes.</p>
         </div>
 
         <ol class="list">
