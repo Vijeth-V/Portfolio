@@ -2,10 +2,13 @@ export interface Experience {
   role: string;
   company: string;
   location: string;
+  /** Dates as written on the resume, e.g. 'May 2024 – April 2025'. */
   period: string;
+  /** Start year, shown on the timeline. */
+  year: string;
   current?: boolean;
-  summary: string;
   metrics: { value: string; label: string }[];
+  /** 3–4 points, each taken from a resume bullet and trimmed to its key result. */
   highlights: string[];
   stack: string[];
 }
@@ -58,83 +61,73 @@ export const EXPERIENCE: Experience[] = [
     role: 'Software Engineer',
     company: 'Genius Tech Solutions',
     location: 'Elkhart, IN',
-    period: 'May 2025 — Present',
+    period: 'May 2025 – Present',
+    year: '2025',
     current: true,
-    summary:
-      'Leading the modernization of the legacy .NET Framework 4.x AnCenergy utility-billing SaaS platform into a SOLID-based, microservice-style architecture on .NET 10, with zero downtime.',
     metrics: [
-      { value: '300 rpm', label: 'at <250ms' },
-      { value: '11K', label: 'reads / 3 min' },
+      { value: '300', label: 'requests / min at <250ms' },
+      { value: '11K', label: 'meter reads / 3 min' },
       { value: '40%', label: 'storage reclaimed' },
     ],
     highlights: [
-      'Building domain-aligned ASP.NET Core controllers for Billing, Payments, Accounting & General Ledger, Sales Onboarding and AI Reads Middleware, layered over existing stored-procedure logic with dependency injection so modules migrate one at a time with zero downtime.',
-      'Integrated the Chase Payment Gateway REST API into the .NET 10 Payments (PAM) controller for credit card and ACH transactions, with a retry mechanism that resubmits payments failed by timeouts or transient gateway errors and full status tracking in SQL Server 2022.',
-      'Engineered the recurring autopay system: new SQL Server tables and stored procedures for payment profiles, autopay setup and enrollment, so accounting staff charge saved payment methods every month with no manual processing.',
-      'Implemented JWT authentication and authorization with token-validation middleware and role-based access control across every new .NET 10 API, replacing the legacy security model.',
-      'Built the AI Reads Middleware controller to ingest meter reads from the NextCentury API, logging raw payloads in MongoDB and running an ETL pipeline into SQL Server: 11,000 reads every 3 minutes.',
-      'Optimized the APIs for billing-due-date spikes with async/await, pagination and indexed query tuning, sustaining 300 requests per minute (about 25 concurrent users) at under 250 ms.',
-      'Retired 300+ obsolete backup and unused tables and stored procedures in 3 phased releases with regression testing after each, reclaiming 40% of storage with no production impact.',
-      'Integrated the UPS Shipping REST API through a dedicated .NET 10 controller to automate shipment creation and keep tracking and delivery status in sync.',
-      'Migrated legacy Crystal Reports to SQL Server Reporting Services (SSRS) while maintaining the production SaaS and desktop applications.',
+      'Leading the modernization of the legacy .NET Framework 4.x AnCenergy SaaS platform into a SOLID-based, microservice-style architecture on .NET 10, with zero downtime.',
+      'Integrated the Chase Payment Gateway REST API for credit card and ACH transactions, with automatic retries and full status tracking in SQL Server 2022.',
+      'Engineered the recurring autopay system, letting accounting staff charge customers’ saved payment methods every month with no manual processing.',
+      'Implemented JWT-based authentication and role-based access control across all new .NET 10 APIs, replacing the legacy security model.',
     ],
-    stack: ['.NET 10', 'ASP.NET Core', 'C#', 'SQL Server 2022', 'MongoDB', 'JWT', 'Chase Payments', 'SSRS', 'REST'],
+    stack: ['.NET 10', 'ASP.NET Core', 'SQL Server 2022', 'MongoDB', 'JWT', 'SSRS'],
   },
   {
     role: 'Software Developer',
     company: 'One Community Global',
     location: 'San Gabriel, CA',
-    period: 'May 2024 — Apr 2025',
-    summary:
-      'Delivered features, enhancements and fixes for proprietary software serving 350+ clients, as part of an international engineering team.',
+    period: 'May 2024 – April 2025',
+    year: '2024',
     metrics: [
       { value: '350+', label: 'clients' },
       { value: '30+', label: 'PRs / week' },
       { value: '25+', label: 'UI defects fixed' },
     ],
     highlights: [
-      'Shipped 30+ pull requests weekly with an international team using Node.js, Express.js, Mongoose, Vue.js and Redux.',
-      'Containerized the front-end and back-end applications with Docker, giving the whole team consistent environments, simpler local setup and smoother deployments.',
-      'Diagnosed and resolved 25+ UI defects across browsers, screen sizes and devices, making the Vue.js app more reliable for clients and internal users.',
-      'Led a team QA effort on the Highest Good Network app across screen resolutions and light/dark modes, finding and fixing layout and theming issues.',
+      'Delivered features, enhancements and fixes for proprietary software serving 350+ clients, shipping 30+ pull requests weekly with an international team.',
+      'Containerized the front-end and back-end applications with Docker, simplifying local setup and deployments for the whole team.',
+      'Diagnosed and resolved 25+ UI defects across browsers, screen sizes and devices in the Vue.js web application.',
     ],
-    stack: ['Node.js', 'Express', 'Mongoose', 'Vue.js', 'Redux', 'Docker'],
+    stack: ['Node.js', 'Express.js', 'Mongoose', 'Vue.js', 'Redux', 'Docker'],
   },
   {
     role: 'Software Developer',
     company: 'University of Alabama at Birmingham',
     location: 'Birmingham, AL',
-    period: 'Jan 2024 — Apr 2024',
-    summary:
-      'Built a cloud-hosted, event-driven system on AWS that gave university staff one place to track and organize email and file submissions.',
+    period: 'January 2024 – April 2024',
+    year: '2024',
     metrics: [
       { value: 'AWS', label: 'serverless' },
       { value: 'EC2', label: 'hosted app' },
     ],
     highlights: [
-      'Designed and deployed a web application on Amazon EC2 for submitting and managing email IDs and file attachments.',
-      'Built an event-driven serverless backend with AWS Lambda that stores email data in AWS databases and attachments in Amazon S3, removing manual data handling.',
-      'Automated email notifications with AWS SNS, and worked with cross-functional teams to fix bugs and ship features across internal university systems.',
+      'Designed and deployed a cloud-hosted web application on Amazon EC2 for submitting and managing email IDs and file attachments.',
+      'Built an event-driven serverless backend with AWS Lambda, storing email data in AWS databases and attachments in Amazon S3.',
+      'Automated email notifications with AWS SNS to deliver messages to designated recipients.',
     ],
-    stack: ['AWS EC2', 'Lambda', 'S3', 'SNS'],
+    stack: ['Amazon EC2', 'AWS Lambda', 'Amazon S3', 'AWS SNS'],
   },
   {
     role: 'Senior Software Developer',
     company: 'CloudMpower Technologies',
     location: 'Bangalore, India',
-    period: 'Mar 2021 — Apr 2023',
-    summary:
-      'Architected and delivered a nationwide e-commerce platform for a Nigerian bank on microservices and containers, onboarding 16,000+ customers at launch.',
+    period: 'March 2021 – April 2023',
+    year: '2021',
     metrics: [
       { value: '16K+', label: 'customers at launch' },
-      { value: '1K+', label: 'req / min' },
+      { value: '1K+', label: 'requests / min' },
       { value: '+7%', label: 'page speed' },
     ],
     highlights: [
-      'Built vendor registration, product and service catalogs and secure ID verification, with payment gateway integration for safe end-to-end transactions.',
-      'Engineered the Node.js back end and REST APIs on MongoDB, handling 1,000+ requests per minute with server-side caching that cut load times under peak traffic.',
-      'Built the Vue.js vendor dashboard with REST API and payment gateway integration, and refactored the company’s NPM API component to ES6 with a centralized Vuex store.',
-      'Containerized the CI/CD pipeline with Docker, and improved page load speed by 7% through Lighthouse audits, pagination, asset cleanup and web caching.',
+      'Architected and delivered a nationwide e-commerce platform for a Nigerian bank on microservices, onboarding 16,000+ customers at launch.',
+      'Engineered the Node.js backend and REST APIs on MongoDB, handling 1,000+ requests per minute with server-side caching.',
+      'Built the Vue.js vendor dashboard with REST API and payment gateway integration.',
+      'Containerized the CI/CD pipeline with Docker and improved page load speed by 7% through Google Lighthouse audits.',
     ],
     stack: ['Vue.js', 'Vuex', 'Node.js', 'MongoDB', 'Docker', 'Microservices'],
   },
@@ -142,20 +135,19 @@ export const EXPERIENCE: Experience[] = [
     role: 'Software Developer',
     company: 'CloudMpower Technologies',
     location: 'Bangalore, India',
-    period: 'Feb 2020 — Feb 2021',
-    summary:
-      'Built a cross-platform web and Android app for cancer stage detection, rolled out with an NGO.',
+    period: 'February 2020 – February 2021',
+    year: '2020',
     metrics: [
       { value: '10K+', label: 'active users' },
       { value: '15%', label: 'better early detection' },
       { value: '20%', label: 'faster dev cycles' },
     ],
     highlights: [
-      'Developed the app with Vue.js, Apache Cordova, REST APIs and MongoDB, scaling to 10,000+ active users within six months of launch.',
-      'Partnered with an NGO on the rollout and defined the app’s UI/UX standards, helping improve early cancer detection rates by 15%.',
-      'Set up a Docker-based CI/CD pipeline with Git to deploy on DigitalOcean, and built a Cypress end-to-end suite that automated regression testing and sped up development cycles by 20%.',
+      'Developed a cross-platform Web and Android app for cancer stage detection, scaling to 10,000+ active users within six months of launch.',
+      'Partnered with an NGO on rollout and defined the UI/UX standards, helping improve early cancer detection rates by 15%.',
+      'Set up a Docker-based CI/CD pipeline on DigitalOcean and a Cypress end-to-end test suite, speeding up development cycles by 20%.',
     ],
-    stack: ['Vue.js', 'Cordova', 'MongoDB', 'Docker', 'Cypress'],
+    stack: ['Vue.js', 'Apache Cordova', 'MongoDB', 'Docker', 'Cypress'],
   },
 ];
 

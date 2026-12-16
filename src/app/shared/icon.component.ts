@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 export type IconName =
   | 'arrow-up-right' | 'arrow-down' | 'github' | 'linkedin' | 'mail' | 'download'
-  | 'sun' | 'moon' | 'pin' | 'plus' | 'minus' | 'copy' | 'check' | 'menu' | 'close';
+  | 'sun' | 'moon' | 'pin' | 'plus' | 'minus' | 'copy' | 'check' | 'menu' | 'close'
+  | 'chevron-left' | 'chevron-right';
 
 /** Small inline SVG icon set (stroke-based, 24px grid). */
 @Component({
@@ -28,6 +29,8 @@ export type IconName =
         @case ('check') { <path d="m5 12 5 5L20 7"/> }
         @case ('menu') { <path d="M4 7h16M4 12h16M4 17h16"/> }
         @case ('close') { <path d="M6 6l12 12M18 6 6 18"/> }
+        @case ('chevron-left') { <path d="m15 6-6 6 6 6"/> }
+        @case ('chevron-right') { <path d="m9 6 6 6-6 6"/> }
       }
     </svg>
   `,
