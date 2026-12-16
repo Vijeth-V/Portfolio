@@ -57,7 +57,7 @@ import { EXPERIENCE } from '../data/portfolio.data';
 
           <div class="viewport" [class.animate-h]="animateHeight()" [style.height]="viewportHeight()"
                (pointerdown)="onDown($event)" (pointermove)="onMove($event)" (pointerup)="onUp()"
-               (pointercancel)="onUp()" (pointerleave)="onUp()" (lostpointercapture)="onUp()"
+               (pointercancel)="onUp()" (pointerleave)="onUp()" (lostpointercapture)="onLostCapture($event)"
                (wheel)="onWheel($event)">
             <div class="track" [style.--sel]="sel()" [style.--dx]="dx() + 'px'">
               @for (job of jobs; track job.period; let i = $index) {
@@ -392,6 +392,16 @@ export class ExperienceComponent {
     const remaining = Math.abs((target - this.sel()) * this.page() + d);
     const dur = Math.abs(v) > 0.35 ? Math.max(0.3, Math.min(0.55, (remaining / Math.abs(v) / 1000) * 2.2)) : 0.5;
     this.go(target, dur);
+  }
+
+  /**
+   * On touch screens the browser first ties the finger to whatever it landed on (a bullet point,
+   * a skill tag). When the deck takes the finger over, that element reports 'lostpointercapture',
+   * which bubbles up here; it is a hand-over, not the end of the swipe, so only the deck's own
+   * loss of the finger ends the drag.
+   */
+  protected onLostCapture(e: PointerEvent): void {
+    if (e.target === e.currentTarget) this.onUp();
   }
 
   /** Two-finger trackpad swipe (and Shift + mouse wheel): one role per gesture. */

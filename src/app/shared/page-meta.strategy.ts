@@ -22,8 +22,9 @@ export class PageMetaStrategy extends TitleStrategy {
     const title = this.buildTitle(snapshot) ?? SITE_TITLE;
     const description: string = route.data['description'] ?? HOME_DESCRIPTION;
     const share: string = route.data['shareDescription'] ?? description;
+    // Netlify serves each page at its folder address (/experience/), so that is the canonical form.
     const path = snapshot.url.split(/[?#]/)[0].replace(/\/+$/, '');
-    const url = environment.siteUrl + (path || '/');
+    const url = environment.siteUrl + (path ? path + '/' : '/');
 
     this.title.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });

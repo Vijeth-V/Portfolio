@@ -106,6 +106,29 @@ describe('App', () => {
     expect(selected()).toBe(EXPERIENCE.length - 2);
   });
 
+  it('keeps the card under the finger when a phone hands the touch from a bullet point to the deck', async () => {
+    const el = await render('/experience');
+    const app = TestBed.inject(ApplicationRef);
+    const deck = el.querySelector<HTMLElement>('#experience .viewport')!;
+    const point = el.querySelector<HTMLElement>('#xp-panel-0 li')!;
+    const track = el.querySelector<HTMLElement>('#experience .track')!;
+    const tabs = [...el.querySelectorAll('#experience [role="tab"]')];
+    const fire = (target: HTMLElement, type: string, x: number) =>
+      target.dispatchEvent(new MouseEvent(type, { bubbles: true, clientX: x, clientY: 100 }));
+
+    fire(point, 'pointerdown', 300);
+    fire(point, 'pointermove', 280);
+    fire(point, 'lostpointercapture', 280); // the browser moves the finger over to the deck
+    for (let x = 260; x >= 100; x -= 20) fire(deck, 'pointermove', x);
+    await app.whenStable();
+    expect(track.style.getPropertyValue('--dx')).toBe('-200px');
+
+    fire(deck, 'pointerup', 100);
+    await app.whenStable();
+    expect(tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true')).toBe(1);
+    expect(track.style.getPropertyValue('--dx')).toBe('0px');
+  });
+
   it('labels the resume buttons in plain English and links them to Drive', async () => {
     const el = await render();
     const links = [...el.querySelectorAll<HTMLAnchorElement>('a.resume-link')];
