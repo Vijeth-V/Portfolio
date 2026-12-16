@@ -5,11 +5,13 @@
 // blocked even if an attacker finds a way to put markup on the page. Non-executable blocks
 // (JSON-LD, Angular's ng-state JSON) are skipped.
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const OUT = 'dist/vijeth-portfolio/browser';
-const PAGES = ['index.html', '404.html'];
+// Every prerendered page (index.html, about/index.html, ...) plus 404.html. Angular's event-replay
+// snippet lists the events each page uses, so its hash can differ from page to page.
+const PAGES = readdirSync(OUT, { recursive: true }).filter((f) => String(f).endsWith('.html'));
 const EXECUTABLE = /^(|text\/javascript|application\/javascript|module)$/i;
 
 const hashes = new Set();
@@ -46,4 +48,4 @@ const csp = [
 ].join('; ');
 
 writeFileSync(join(OUT, '_headers'), `/*\n  Content-Security-Policy: ${csp}\n`);
-console.log(`CSP written to ${OUT}/_headers (${hashes.size} inline script hashes)`);
+console.log(`CSP written to ${OUT}/_headers (${hashes.size} inline script hashes from ${PAGES.length} pages)`);

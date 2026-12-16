@@ -1,17 +1,26 @@
 import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { Router, TitleStrategy, provideRouter } from '@angular/router';
 import { App } from './app';
+import { routes } from './app.routes';
 import { EXPERIENCE, PROFILE, PROJECTS } from './data/portfolio.data';
+import { PAGES } from './pages';
+import { PageMetaStrategy } from './shared/page-meta.strategy';
 
 describe('App', () => {
   beforeEach(async () => {
     // jsdom has no matchMedia / IntersectionObserver; the app should cope without them.
     window.matchMedia ??= (() => ({ matches: false })) as unknown as typeof window.matchMedia;
-    await TestBed.configureTestingModule({ imports: [App] }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [App],
+      providers: [provideRouter(routes), { provide: TitleStrategy, useClass: PageMetaStrategy }],
+    }).compileComponents();
   });
 
-  async function render(): Promise<HTMLElement> {
+  /** Renders the app on one page, e.g. '/experience'. */
+  async function render(url = '/'): Promise<HTMLElement> {
     const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl(url);
     await fixture.whenStable();
     return fixture.nativeElement as HTMLElement;
   }
@@ -23,24 +32,44 @@ describe('App', () => {
     expect(el.querySelector('.logo')?.textContent?.trim()).toBe('Vijeth Venkatesha');
   });
 
-  it('renders every section the nav links to', async () => {
+  it('links the header to a separate page for each section', async () => {
     const el = await render();
-    const targets = [...el.querySelectorAll<HTMLAnchorElement>('nav a')].map((a) => a.getAttribute('href'));
-    for (const href of targets) {
-      expect(el.querySelector(href!), `missing section ${href}`).not.toBeNull();
+    const hrefs = [...el.querySelectorAll<HTMLAnchorElement>('nav a')].map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(['/about', '/experience', '/work', '/skills', '/contact']);
+    expect(el.querySelector('#about')).toBeNull(); // the home page no longer holds every section
+  });
+
+  it('shows only the chosen section on each page, with its own title and a link to the next page', async () => {
+    const ids: Record<string, string> = { about: 'about', experience: 'experience', work: 'work', skills: 'skills', contact: 'contact' };
+    for (const [i, page] of PAGES.entries()) {
+      const el = await render('/' + page.path);
+      expect(el.querySelector('#' + ids[page.path]), page.path).not.toBeNull();
+      expect(el.querySelectorAll('main section.section').length, page.path).toBe(1);
+      expect(document.title).toBe(`${page.label} · Vijeth Portfolio`);
+      expect(el.querySelector('nav a.active')?.textContent?.trim()).toBe(page.label);
+      const next = el.querySelector('app-next-page a')?.getAttribute('href') ?? null;
+      expect(next, page.path).toBe(i < PAGES.length - 1 ? '/' + PAGES[i + 1].path : null);
     }
   });
 
-  it('lists every job and every project', async () => {
+  it('lists every page on the home page', async () => {
     const el = await render();
+    expect(document.title).toBe('Vijeth Portfolio');
+    const hrefs = [...el.querySelectorAll<HTMLAnchorElement>('.explore a')].map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(PAGES.map((p) => '/' + p.path));
+  });
+
+  it('lists every job and every project', async () => {
+    let el = await render('/experience');
     expect(el.querySelectorAll('#experience [role="tabpanel"]').length).toBe(EXPERIENCE.length);
+    el = await render('/work');
     const featured = el.querySelectorAll('#work .feat').length;
     const others = el.querySelectorAll('#work .row').length;
     expect(featured + others).toBe(PROJECTS.length);
   });
 
   it('shows one start year per role on the experience timeline, newest first', async () => {
-    const el = await render();
+    const el = await render('/experience');
     const years = [...el.querySelectorAll('#experience [role="tab"] .year')].map((y) => y.textContent?.trim());
     expect(years).toEqual(EXPERIENCE.map((j) => j.year));
     expect([...years].sort().reverse()).toEqual(years);
@@ -49,7 +78,7 @@ describe('App', () => {
   });
 
   it('changes role with the years, the arrows and the arrow keys', async () => {
-    const el = await render();
+    const el = await render('/experience');
     const app = TestBed.inject(ApplicationRef);
     const tabs = [...el.querySelectorAll<HTMLButtonElement>('#experience [role="tab"]')];
     const selected = () => tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
@@ -88,7 +117,7 @@ describe('App', () => {
   });
 
   it('blocks the contact form until required fields are valid', async () => {
-    const el = await render();
+    const el = await render('/contact');
     el.querySelector<HTMLButtonElement>('#contact button[type="submit"]')!.click();
     await TestBed.inject(ApplicationRef).whenStable();
     expect(el.querySelectorAll('#contact .err').length).toBe(3);

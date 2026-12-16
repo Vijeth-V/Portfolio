@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { AnalyticsService } from '../shared/analytics.service';
 import { IconComponent } from '../shared/icon.component';
 import { MARQUEE, PROFILE } from '../data/portfolio.data';
 
 @Component({
   selector: 'app-hero',
-  imports: [IconComponent],
+  imports: [IconComponent, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section id="top" class="hero">
@@ -30,8 +31,8 @@ import { MARQUEE, PROFILE } from '../data/portfolio.data';
           </p>
 
           <div class="ctas">
-            <a class="btn primary" href="#work">
-              See my work <app-icon name="arrow-down" [size]="16" />
+            <a class="btn primary" routerLink="/work">
+              See my work <app-icon name="arrow-up-right" [size]="16" />
             </a>
             <a class="btn resume-link" [href]="profile.resume" rel="noopener" (click)="trackResume()">
               <app-icon name="download" [size]="16" /> Resume

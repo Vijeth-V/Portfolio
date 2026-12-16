@@ -1,24 +1,25 @@
 import { ChangeDetectionStrategy, Component, HostListener, inject, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { IconComponent } from '../shared/icon.component';
 import { ThemeService } from '../shared/theme.service';
 import { PROFILE } from '../data/portfolio.data';
+import { PAGES } from '../pages';
 
 @Component({
   selector: 'app-nav',
-  imports: [IconComponent],
+  imports: [IconComponent, RouterLink, RouterLinkActive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header class="nav" [class.scrolled]="scrolled()">
       <div class="bar">
-        <a href="#top" class="logo" aria-label="Back to top">
+        <a routerLink="/" class="logo" aria-label="Home" (click)="menuOpen.set(false)">
           <span class="name">{{ profile.name }}</span>
         </a>
 
         <nav class="links" [class.open]="menuOpen()" aria-label="Primary">
-          @for (link of links; track link.id) {
-            <a [href]="'#' + link.id" [class.active]="active() === link.id" (click)="menuOpen.set(false)">
-              {{ link.label }}
-            </a>
+          @for (page of pages; track page.path) {
+            <a [routerLink]="'/' + page.path" routerLinkActive="active" ariaCurrentWhenActive="page"
+               (click)="menuOpen.set(false)">{{ page.label }}</a>
           }
         </nav>
 
@@ -27,7 +28,7 @@ import { PROFILE } from '../data/portfolio.data';
                   [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'">
             <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" />
           </button>
-          <a class="cta" href="#contact">Let’s talk</a>
+          <a class="cta" routerLink="/contact">Let’s talk</a>
           <button class="icon-btn menu" (click)="menuOpen.set(!menuOpen())"
                   [attr.aria-expanded]="menuOpen()" aria-label="Toggle menu">
             <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
@@ -38,6 +39,7 @@ import { PROFILE } from '../data/portfolio.data';
   `,
   styles: `
     .nav {
+      view-transition-name: site-nav; /* stays put while pages cross-fade */
       position: fixed; top: 16px; left: 0; right: 0; z-index: 50;
       display: flex; justify-content: center; padding: 0 16px;
       pointer-events: none;
@@ -102,24 +104,10 @@ export class NavComponent {
   protected readonly profile = PROFILE;
   protected readonly scrolled = signal(false);
   protected readonly menuOpen = signal(false);
-  protected readonly active = signal('');
-  protected readonly links = [
-    { id: 'about', label: 'About' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'work', label: 'Work' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'contact', label: 'Contact' },
-  ];
+  protected readonly pages = PAGES;
 
   @HostListener('window:scroll')
   onScroll(): void {
     this.scrolled.set(window.scrollY > 24);
-    const probe = window.innerHeight * 0.35;
-    let current = '';
-    for (const { id } of this.links) {
-      const el = document.getElementById(id);
-      if (el && el.getBoundingClientRect().top <= probe) current = id;
-    }
-    this.active.set(current);
   }
 }
